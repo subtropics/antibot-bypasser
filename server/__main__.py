@@ -1,6 +1,9 @@
-import subprocess
+import subprocess,os,time
+subprocess.Popen(["pkill", "-f", "Xvfb"]).wait()
+subprocess.Popen(["Xvfb", ":142", "-screen", "0", "1600x1200x24")
+chroEnv = os.environ.copy()
+chroEnv["DISPLAY"] = ":142"
 from pathlib import Path
-
 from flask_cors import CORS
 from flask import Flask, request
 pagehtml = ""
@@ -11,7 +14,8 @@ proc = None
 def hello():
     global pagehtml, proc
     url = request.args.get("url")
-    proc = subprocess.Popen(["chromium-browser",url, f"--load-extension={Path(__file__).parent.parent / "ext"}"])
+    print(chroEnv["DISPLAY"])
+    proc = subprocess.Popen(["chromium-browser",url, f"--load-extension={Path(__file__).parent.parent / "ext"}"], env=chroEnv)
     proc.wait()
     return pagehtml
 @app.route('/ret', methods=['POST'])
