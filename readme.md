@@ -10,7 +10,6 @@
 [![Support trans rights in Australia here](https://pride-badges.pony.workers.dev/static/v1?label=Support+treatment+for+transgender+teenagers+in+Queensland&labelColor=%23555&stripeWidth=8&stripeColors=5BCEFA%2CF5A9B8%2CFFFFFF%2CF5A9B8%2C5BCEFA)](https://auspath.org.au/project-491/)
 
 # antibot-bypasser
-a simple, janky flask program that loads pages to bypass the kasada anti-bot system used by Kmart.
+A simple kinda janky program that is designed to bypass anti-bot firewalls, Currently only works for Kasada.
 
-## setup overview
-this program is intended to be run inside a virtual machine setup for just this task, any distro should work.
+This program is intended to be run in its own VM, the VM should not be used for anything else.
