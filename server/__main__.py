@@ -1,4 +1,6 @@
 import subprocess
+from pathlib import Path
+
 from flask_cors import CORS
 from flask import Flask, request
 pagehtml = ""
@@ -9,7 +11,7 @@ proc = None
 def hello():
     global pagehtml, proc
     url = request.args.get("url")
-    proc = subprocess.Popen(["chromium-browser",url])
+    proc = subprocess.Popen(["chromium-browser",url, f"--load-extension={Path(__file__).parent.parent / "ext"}"])
     proc.wait()
     return pagehtml
 @app.route('/ret', methods=['POST'])
