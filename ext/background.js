@@ -8,7 +8,7 @@ browser.runtime.onMessage.addListener((msg, sender, sendResp) => {
     if (!sender.tab.pinned) { // refuse to prune our blank
       browser.tabs.remove(sender.tab.id)
     }
-  }, 100)
+  }, 200)
 })
 browser.tabs.query({ active: true }).then((ctab)=>{
   browser.tabs.update(ctab.id,{"pinned":true})
