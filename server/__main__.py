@@ -4,7 +4,7 @@ subprocess.Popen(["pkill", "-f", "Xvfb"]).wait()
 xvfbproc = subprocess.Popen(["Xvfb", ":142", "-screen", "0", "1600x1200x24"])
 chroEnv = os.environ.copy()
 chroEnv["DISPLAY"] = ":1"
-subprocess.Popen(["chromium-browser","chrome://newtab",f"--load-extension={Path(__file__).parent.parent / "ext"}","--disable-fre","--no-default-browser-check","--no-first-run"], env=chroEnv, stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL) # launch browser stub
+subprocess.Popen(["chromium-browser","chrome://newtab",f"--load-extension={Path(__file__).parent.parent / "ext"}","--disable-fre","--no-default-browser-check","--no-first-run", f"--user-data-dir={Path(__file__).parent.parent / "browser_profile"}"], env=chroEnv, stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL) # launch browser stub
 from flask_cors import CORS
 from flask import Flask, request
 pagehtml = False
@@ -19,7 +19,7 @@ def hello():
     url = request.args.get("url")
     subprocess.Popen(["chromium-browser",url], env=chroEnv) # open URL in existing browser
     while pagehtml == False:
-        time.sleep(0.5) # speedy
+        time.sleep(0) # speedy
     pht = copy.copy(pagehtml)
     pagehtml = False
     waiting_page = False
